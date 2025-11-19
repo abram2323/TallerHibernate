@@ -1,17 +1,28 @@
 package com.tienda;
 
-public class Product {
-    public int id;
-    public String name;
-    public double price;
-    public int stock;
-    public String category;
-    public String description;
+import jakarta.persistence.*;
 
-    public Product() {
-    	
-    }
-    
+@Entity
+@Table(name = "products")
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(nullable = false)
+    private String name;
+
+    private double price;
+    private int stock;
+    private String category;
+
+    @Column(length = 300)
+    private String description;
+
+    // Constructor vacío
+    public Product() {}
+
     // Constructor sin id (para inserciones)
     public Product(String name, double price, int stock, String category, String description) {
         this.name = name;
@@ -31,50 +42,67 @@ public class Product {
         this.description = description;
     }
 
-    // Getters y Setters
+    // =======================
+    // GETTERS Y SETTERS
+    // =======================
+
     public int getId() {
-    	return id;
+        return id;
     }
+
     public void setId(int id) {
-    	this.id=id;
+        this.id = id;
     }
+
     public String getName() {
-    	return name;
+        return name;
     }
+
     public void setName(String name) {
-    	this.name=name;
+        this.name = name;
     }
+
     public double getPrice() {
-    	return price;
+        return price;
     }
+
     public void setPrice(double price) {
-    	if(price < 0) {
-    		throw new IllegalArgumentException("El precio no puede ser negativo");
-    	}
-    	this.price=price;
+        if(price < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo");
+        }
+        this.price = price;
     }
+
     public int getStock() {
-    	return stock;
+        return stock;
     }
+
     public void setStock(int stock) {
-    	if(stock < 0) {
-    		throw new IllegalArgumentException("El stock no puede ser negativo");
-    	}
-    	this.stock=stock;
+        if(stock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo");
+        }
+        this.stock = stock;
     }
+
     public String getCategory() {
-    	return category;
+        return category;
     }
+
     public void setCategory(String category) {
-    	this.category=category;
+        this.category = category;
     }
+
     public String getDescription() {
-    	return description;
+        return description;
     }
+
     public void setDescription(String description) {
-    	this.description=description;
+        this.description = description;
     }
-    
+
+    // =======================
+    // toString
+    // =======================
     @Override
     public String toString() {
         return "Product [id=" + id + ", name=" + name + ", price=" + price +
